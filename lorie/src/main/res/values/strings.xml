@@ -53,7 +53,7 @@ E.g. <b>META</b> for <i>META key</i>, \n
     <string name="lorie_pref_fullscreen_summary">Toggle immersive mode in your device display</string>
     <string name="lorie_pref_forceOrientation">Screen orientation</string>
     <string name="lorie_pref_hideCutout">Hide display cutout (if any)</string>
-    <string name="lorie_pref_keepScreenOn">Keep Screen On</string>
+    <string name="lorie_pref_screenIdleTimeout">Screen idle timeout</string>
 
     <string name="lorie_pref_touchMode">Touchscreen input mode</string>
     <string name="lorie_pref_scaleTouchpad">Apply display scale factor to touchpad</string>
