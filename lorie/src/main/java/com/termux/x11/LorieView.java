@@ -691,6 +691,7 @@ public class LorieView extends SurfaceView implements InputStub {
     @FastNative public native void sendTouchEvent(int action, int id, int x, int y);
     @FastNative public native void sendStylusEvent(float x, float y, int pressure, int tiltX, int tiltY, int orientation, int buttons, boolean eraser, boolean mouseMode);
     @FastNative static public native void requestStylusEnabled(boolean enabled);
+    @Override @FastNative public native void sendLockKeysState(int state);
     public boolean sendKeyEvent(int scanCode, int keyCode, boolean keyDown) {
 //        if (keyCode == 67)
 //            new Exception().printStackTrace();

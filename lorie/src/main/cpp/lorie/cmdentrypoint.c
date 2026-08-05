@@ -229,6 +229,14 @@ static Bool handleGpuCopyDoneEvent(__unused ClientPtr pClient, __unused void *cl
     return TRUE;
 }
 
+static Bool handleLockKeysState(__unused ClientPtr pClient, void *closure) {
+    // This must be done only on X server thread (touches XKB state directly).
+    lorieEvent *e = closure;
+    lorieSyncLockKeysState(e->lockKeysState.state);
+    free(e);
+    return TRUE;
+}
+
 static Bool handleClipboardData(__unused ClientPtr pClient, void *closure) {
     // This must be done only on X server thread.
     lorieHandleClipboardData(closure);
@@ -418,6 +426,13 @@ void handleLorieEvents(int fd, __unused int ready, __unused void *ignored) {
                 QueueWorkProc(handleGpuCopyDoneEvent, NULL, NULL);
                 lorieWakeServer();
                 break;
+            case EVENT_LOCK_KEYS_STATE: {
+                lorieEvent *copy = calloc(1, sizeof(lorieEvent));
+                memcpy(copy, &e, sizeof(e));
+                QueueWorkProc(handleLockKeysState, NULL, copy);
+                lorieWakeServer();
+                break;
+            }
         }
 
         int n;
